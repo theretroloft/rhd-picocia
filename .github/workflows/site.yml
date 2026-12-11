@@ -1,0 +1,52 @@
+# Checks the website on every pull request and on main: the token and copy
+# lints, the build, the tests (contrast and the approved copy), the built-site
+# check and the layout check in a headless browser.  Open placeholders are a
+# warning here; the deploy refuses them.
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          # The Downloads section reads this repository's newest release.
+          PICOCIA_RELEASE_REPO: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: npm test
+      - run: npm run check-built
+        env:
+          PICOCIA_ALLOW_PLACEHOLDERS: "1"
+      - run: npm run check-layout
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots
+          path: site/shots/

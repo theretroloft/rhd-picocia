@@ -1,0 +1,12 @@
+---
+// A link styled as a button: primary (one per view) or secondary, with an optional icon.
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  icon?: string;
+}
+const { href, variant = 'secondary', icon } = Astro.props;
+---
+<a class:list={['button', variant]} href={href}>{icon && <Icon name={icon} />}<slot /></a>

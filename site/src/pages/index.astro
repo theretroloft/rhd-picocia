@@ -1,0 +1,130 @@
+---
+// picocia.com: the launch page.  The copy is the owner's approved wording;
+// test/copy.test.mjs holds the built page to it.
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/page.css';
+import Button from '../components/Button.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../site.mjs';
+import { firmware, hardware } from '../release.mjs';
+
+const title = 'PicoCIA: a modern replacement for the MOS 6526 CIA';
+const description = 'PicoCIA is a modern, open-source replacement for the MOS 6526 CIA chip: what it is, how it works, the firmware and the board design files.';
+const url = 'https://picocia.com/';
+const image = new URL('/media/picocia-rev-1-1-boards.jpg', url).href;
+const alt = 'Two PicoCIA Rev 1.1 boards on a wooden workbench: red boards with the PicoCIA logo, a Raspberry Pi chip, a USB-C socket and pins along each side.';
+// Tells search engines the site's name, so results show "PicoCIA" rather than the domain.
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PicoCIA', url, description };
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PicoCIA">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content={url}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={image}>
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="901">
+  <meta property="og:image:alt" content={alt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(site)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+
+  <main id="main" class="pc-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">A modern replacement for the MOS 6526 CIA</h1>
+        <p>Original 6526 chips aren't getting any easier to find, and a C64 with a dead CIA isn't much of a C64.  PicoCIA is a small board that takes the chip's place, in either socket or both.</p>
+        <p>It's open source, so anyone can see how it works, build their own and help it grow.</p>
+        <div class="buttons">
+          <Button href="#about" variant="primary">Find out more</Button>
+          <Button href="#downloads" icon="download">Downloads</Button>
+          <Button href={links.repo} icon="github">GitHub</Button>
+          <Button href={links.discord} icon="discord">Discord</Button>
+        </div>
+      </div>
+      <figure class="hero-photo"><img src="/media/picocia-rev-1-1-boards.jpg" width="1600" height="901" alt={alt} fetchpriority="high"></figure>
+    </section>
+
+    <section class="sheet" id="watch" aria-labelledby="watch-title">
+      <h2 id="watch-title">Watch the introduction</h2>
+      <div class="sheet-body">
+        <p>Lee at More Fun Retro repairs a lot of C64s, and a dead CIA chip is often the point where one gets stripped for parts instead.  That's what sparked his challenge, and his introduction video tells the story so far.  Over to you, Lee!</p>
+        <div class="video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${links.videoId}`} title="PicoCIA introduction, by More Fun Retro" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p><a class="video-link" href={links.video}><Icon name="youtube" />Watch on YouTube</a></p>
+      </div>
+    </section>
+
+    <section class="sheet" id="community" aria-labelledby="community-title">
+      <h2 id="community-title">Join the conversation</h2>
+      <div class="sheet-body">
+        <p>The <a href={links.discord}>Retro Hardware Discord</a> has a channel just for PicoCIA.  Drop in to follow progress, ask questions and get involved in the wider community effort.</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="sheet-body">
+        <p>Every Commodore 64 has two CIA chips, short for Complex Interface Adapter, and they're far busier than the name suggests.  Among a long list of jobs, they read the keyboard and joysticks, keep time, listen to the cassette deck, talk to the disk drive and the user port, tell the graphics chip which part of memory to look at, and raise the interrupts that keep everything else on schedule.  When either one fails, the machine is in trouble.</p>
+        <p>PicoCIA does the same job with modern parts.  At its heart is a Raspberry Pi RP2350 microcontroller with two processor cores.  One plays the part of the original chip, keeping its registers, timers and interrupts in step with the C64.  The other stands ready to answer whenever the C64 asks it for a value.  Anything that has to happen at an exact moment is left to the microcontroller's own timing hardware.</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="early-days" aria-labelledby="early-title">
+      <h2 id="early-title">Early days</h2>
+      <div class="sheet-body">
+        <p>PicoCIA is a brand-new community project, and we wanted to share it at launch rather than wait.  The board's design files and the firmware are ready now, so you can get your board orders in with your favourite PCB supplier, organise group buys, and have the firmware waiting for when your boards arrive.</p>
+        <p>A lot of testing has gone into PicoCIA already, but nothing quite like it has been tried before.  With so many combinations of machines, hardware and software out there, some things are bound to need tweaking along the way.</p>
+        <p>That's where you come in.  We'll open up issue reporting on GitHub, and we're looking at ways to build a compatibility list, so that when something works, you can let everyone know.</p>
+        <p>The full documentation, source code and all the other good stuff will follow very shortly, once everything has been checked and finalised.  To stay in the know, click <a href={links.repo}><strong>Watch</strong> on the GitHub repository</a> or join the <a href={links.discord}><strong>Discord</strong></a>.</p>
+      </div>
+    </section>
+
+    <section class="sheet" id="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Downloads</h2>
+      <div class="sheet-body">
+        <h3>Firmware</h3>
+        <p>The latest PicoCIA firmware: version {firmware.version}, released {firmware.date}.</p>
+        <div class="buttons">
+          <Button href={firmware.url} variant="primary" icon="download">Download</Button>
+        </div>
+        <h3>Hardware</h3>
+        <p>The design files for the PicoCIA v1.1 board: Gerbers, the bill of materials, the placement file, the schematic and the EasyEDA project.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Design file</th><th scope="col">File name</th></tr></thead>
+            <tbody>
+              {hardware.map(({ label, file, url }) => (
+                <tr><td><a href={url}>{label}</a></td><td><code>{file}</code></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</body>
+</html>

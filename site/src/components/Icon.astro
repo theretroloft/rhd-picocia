@@ -1,0 +1,12 @@
+---
+// One icon by name (src/lib/icons.mjs), decorative: it always sits beside a word.
+import { iconOf } from '../lib/icons.mjs';
+
+interface Props {
+  name: string;
+  size?: 'body' | 'large' | 'tile';
+}
+const { name, size = 'body' } = Astro.props;
+const { style, body } = iconOf(name);
+---
+<svg class:list={['icon', style, size !== 'body' && size]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={body} />

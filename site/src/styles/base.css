@@ -1,0 +1,171 @@
+/*
+ * Element defaults and the prose styles for Markdoc content. Every value is a
+ * token from tokens.css. No shadows, no gradients, nothing moves on load.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pc-ground);
+  color: var(--pc-ink);
+  font-family: var(--pc-font-body);
+  font-size: var(--pc-text-body);
+  line-height: var(--pc-leading-body);
+}
+
+a {
+  color: var(--pc-accent);
+  text-underline-offset: var(--pc-underline-offset);
+}
+a:hover {
+  color: var(--pc-ink);
+}
+
+:focus-visible {
+  outline: var(--pc-focus-width) solid var(--pc-accent);
+  outline-offset: var(--pc-focus-offset);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--pc-font-head);
+  font-weight: var(--pc-weight-heading);
+  margin: 0;
+}
+h1 {
+  font-size: var(--pc-text-h1);
+  line-height: var(--pc-leading-heading);
+}
+h2 {
+  font-size: var(--pc-text-h2);
+  line-height: var(--pc-leading-h2);
+}
+h3 {
+  font-size: var(--pc-text-h3);
+  line-height: var(--pc-leading-h3);
+}
+
+code,
+kbd,
+samp {
+  font-family: var(--pc-font-data);
+  font-size: var(--pc-text-data);
+}
+
+:not(pre) > code {
+  background: var(--pc-sunken);
+  padding: 0 var(--pc-space-1);
+  border-radius: var(--pc-radius-control);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: var(--pc-sunken);
+  border: var(--pc-divider) solid var(--pc-rule);
+  border-radius: var(--pc-radius-card);
+  padding: var(--pc-space-4);
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+  line-height: var(--pc-leading-lead);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: var(--pc-divider);
+  height: var(--pc-divider);
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Page frame. pc-wrap: centred, at most --pc-content-max (the home page).
+   pc-wrap-full: the whole window, inside the gutters (header, footer, docs). */
+.pc-wrap {
+  max-width: var(--pc-content-max);
+  margin: 0 auto;
+  padding: 0 var(--pc-gutter);
+}
+.pc-wrap-full {
+  padding: 0 var(--pc-gutter);
+}
+
+/* Prose: Markdoc content inside a docs article. Markdoc wraps a page in its
+   own <article> (its document node), so the rules apply to that too. */
+.pc-prose,
+.pc-prose > article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pc-space-4);
+  font-size: var(--pc-text-body-docs);
+}
+:is(.pc-prose, .pc-prose > article) > * {
+  margin: 0;
+}
+:is(.pc-prose, .pc-prose > article) > h2 {
+  font-size: var(--pc-text-h2-docs);
+  margin-top: var(--pc-space-5);
+  scroll-margin-top: var(--pc-space-5);
+}
+:is(.pc-prose, .pc-prose > article) > h3 {
+  font-size: var(--pc-text-h3-docs);
+  margin-top: var(--pc-space-3);
+  scroll-margin-top: var(--pc-space-5);
+}
+:is(.pc-prose, .pc-prose > article) > ul,
+:is(.pc-prose, .pc-prose > article) > ol {
+  padding-left: var(--pc-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pc-space-1);
+}
+:is(.pc-prose, .pc-prose > article) > hr {
+  border: 0;
+  border-top: var(--pc-divider) solid var(--pc-rule);
+  width: 100%;
+}
+
+@media (min-width: 1100px) {
+  .pc-prose {
+    font-size: var(--pc-text-body-docs-wide);
+  }
+}
+
+@media (max-width: 600px) {
+  .pc-wrap,
+  .pc-wrap-full {
+    padding: 0 var(--pc-gutter-phone);
+  }
+  h1 {
+    font-size: var(--pc-text-h1-phone);
+  }
+  :is(.pc-prose, .pc-prose > article) > h2 {
+    font-size: var(--pc-text-h2-phone);
+  }
+}
+
+/* Datasheet: reading measure, hairline section rules, wider technical surfaces. */
+.pc-wrap-full { max-width: var(--pc-docs-max); margin-inline: auto; width: 100%; }
+h1, h2 { letter-spacing: var(--pc-letter-tight); }
+.pc-prose { line-height: var(--pc-reading-leading); }
+.pc-prose > article > :is(p, ul, ol) { max-width: var(--pc-reading-measure); }
+.pc-prose > article > h2 { padding-top: var(--pc-space-5); border-top: var(--pc-divider) solid var(--pc-rule); }
+.pc-prose strong { color: var(--pc-ink); }
+.pc-prose a { text-decoration-thickness: var(--pc-divider); }

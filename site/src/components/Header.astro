@@ -1,0 +1,25 @@
+---
+// Site header: the logo and the main links.  Below 1100px the links fold into
+// a native <details> menu.  Its one line of script closes the menu after an
+// in-page jump; without it the menu still works, but stays open.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { links } from '../site.mjs';
+
+const items = [
+  ['Community', '#community'],
+  ['About', '#about'],
+  ['Downloads', '#downloads'],
+  ['GitHub', links.repo],
+];
+---
+<header class="header">
+  <div class="pc-wrap bar">
+    <a class="brand" href="#main"><Logo /></a>
+    <nav class="wide" aria-label="Main">{items.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+    <details class="menu">
+      <summary aria-label="Menu"><span>Menu</span><Icon name="menu" size="large" /></summary>
+      <nav aria-label="Main" onclick="if (event.target.closest('a')) this.closest('details').open = false">{items.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+---
+// Site footer: the project's links, each with its mark, and the licence line.
+import Icon from './Icon.astro';
+import { links } from '../site.mjs';
+---
+<footer class="footer">
+  <div class="pc-wrap row">
+    <a href={links.repo}><Icon name="github" />GitHub</a>
+    <a href={links.discord}><Icon name="discord" />Discord</a>
+    <a href={links.video}><Icon name="youtube" />YouTube</a>
+    <span class="licence">Firmware and hardware: BSD-3-Clause.  Documentation: CC BY 4.0.</span>
+  </div>
+</footer>

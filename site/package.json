@@ -1,0 +1,29 @@
+{
+  "name": "picocia-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "node scripts/lint-tokens.mjs && node scripts/lint-copy.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check-built": "node scripts/check-built-site.mjs",
+    "check-layout": "node scripts/check-layout.mjs",
+    "check": "npm run lint && npm run build && npm test && npm run check-built"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "astro": "7.3.8",
+    "lucide-static": "1.49.0",
+    "simple-icons": "16.33.0"
+  },
+  "devDependencies": {
+    "node-html-parser": "9.0.4",
+    "puppeteer-core": "24.10.0"
+  }
+}

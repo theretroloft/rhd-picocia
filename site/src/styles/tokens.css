@@ -1,0 +1,148 @@
+/*
+ * PicoCIA design tokens: the single source of every colour, size, space and
+ * radius on the site. Nothing outside this file writes a raw colour or length
+ * (scripts/lint-tokens.mjs enforces it).
+ *
+ * Datasheet: a light page, near-black ink, hairline rules, IBM Plex, and one
+ * blue accent for links, the primary action and focus. Contrast ratios are
+ * computed from this file on /design-system/.
+ */
+:root {
+  --pc-docs-max: 1440px;
+  --pc-reading-measure: 66ch;
+  --pc-docs-reading-measure: 80ch;
+  --pc-table-min: 560px;
+  --pc-zoom-max: 1440px;
+  --pc-backdrop: #111418cc;
+  --pc-letter-tight: -0.02em;
+  --pc-reading-leading: 1.7;
+
+  /* Surfaces */
+  --pc-ground: #ffffff;
+  --pc-panel: #f6f7f9;
+  --pc-sunken: #eef1f4;
+  --pc-hover: #eaeff5;
+
+  /* Text */
+  --pc-ink: #111418;
+  --pc-ink-muted: #4a5260;
+
+  /* Accent: links, the primary button, focus and the current page */
+  --pc-accent: #1a56c4;
+  --pc-accent-wash: #e8effb;
+  --pc-on-accent: #ffffff;
+
+  /* Band: a card's title strip and step numbers, in ink */
+  --pc-band: #111418;
+  --pc-on-band-muted: #c4c9d1;
+
+  /* Rules */
+  --pc-rule: #d9dde3;
+  --pc-rule-strong: #7d8592;
+
+  /* Status: a colour on its wash, always with its word */
+  --pc-ok: #1d6b33;
+  --pc-ok-wash: #e6f4ea;
+  --pc-wip: #7a4f00;
+  --pc-wip-wash: #fdf3dc;
+  --pc-bad: #a12a1f;
+  --pc-bad-wash: #fbe9e7;
+
+  /* Signal groups: one colour per group, the same in every diagram. Never
+     text colour: a label on a signal fill uses --pc-on-accent. */
+  --pc-sig-bus: #2563eb;
+  --pc-sig-port-a: #15803d;
+  --pc-sig-port-b: #a16207;
+  --pc-sig-timers: #c2410c;
+  --pc-sig-interrupts: #b91c1c;
+  --pc-sig-power: #6b7280;
+
+  /* Type families (self-hosted, all OFL) */
+  --pc-font-head: "IBM Plex Sans", system-ui, sans-serif;
+  --pc-font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --pc-font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Type scale: size / line height. Phone sizes apply below 600px. */
+  --pc-text-display: 64px;
+  --pc-text-display-phone: 40px;
+  --pc-text-h1: 44px;
+  --pc-text-h1-phone: 34px;
+  --pc-text-h2: 28px;
+  --pc-text-h2-docs: 24px;
+  --pc-text-h2-phone: 21px;
+  --pc-text-h3: 20px;
+  --pc-text-h3-docs: 18px;
+  --pc-text-lead: 19px;
+  --pc-text-body: 17px;
+  --pc-text-body-docs: 17px;
+  --pc-text-body-docs-wide: 17px;
+  --pc-text-nav: 15px;
+  --pc-text-small: 14px;
+  --pc-text-label: 13px;
+  --pc-text-data: 14px;
+  --pc-leading-display: 1.12;
+  --pc-leading-heading: 1.15;
+  --pc-leading-h2: 1.25;
+  --pc-leading-h3: 1.3;
+  --pc-leading-lead: 1.55;
+  --pc-leading-body: 1.6;
+  --pc-weight-regular: 400;
+  --pc-weight-medium: 500;
+  --pc-weight-bold: 600;
+  --pc-weight-heading: 600;
+  --pc-label-tracking: 0.04em;
+
+  /* Space */
+  --pc-space-1: 4px;
+  --pc-space-2: 8px;
+  --pc-space-3: 12px;
+  --pc-space-4: 16px;
+  --pc-space-5: 24px;
+  --pc-space-6: 32px;
+  --pc-space-7: 48px;
+  --pc-space-8: 72px;
+
+  /* Shape */
+  --pc-radius-control: 4px;
+  --pc-radius-card: 4px;
+  --pc-radius-pill: 999px;
+  --pc-border: 1px;
+  --pc-divider: 1px;
+  --pc-current-mark: 2px;
+  --pc-focus-width: 2px;
+  --pc-focus-offset: 2px;
+  --pc-underline-offset: 0.18em;
+
+  /* Layout */
+  --pc-content-max: 1200px;
+  --pc-article-max: 760px;
+  --pc-sidebar-width: 240px;
+  --pc-rail-width: 200px;
+  --pc-column-min: 360px;
+  --pc-photo-max: 600px;
+  --pc-gutter: 32px;
+  --pc-gutter-phone: 16px;
+  --pc-header-height: 64px;
+  --pc-header-height-phone: 56px;
+  --pc-target: 44px;
+  --pc-button-height: 44px;
+  --pc-icon: 18px;
+  --pc-icon-large: 24px;
+  --pc-icon-tile: 32px;
+  --pc-icon-stroke: 2;
+  /* The PCB logo (Logo.astro): header height, and teaser width beside and above the text. */
+  --pc-logo-header: 32px;
+  --pc-logo-teaser: 360px;
+  --pc-logo-teaser-stacked: 240px;
+
+  /*
+   * Breakpoints, for reference: custom properties cannot be used in media
+   * queries, so these three are the only lengths allowed in an @media rule.
+   * 600px: grids go to one column, phone type, header menu.
+   * 900px: the docs sidebar becomes the page picker.
+   * 1100px: the "On this page" rail is dropped.
+   */
+  --pc-bp-narrow: 600px;
+  --pc-bp-docs: 900px;
+  --pc-bp-rail: 1100px;
+}
