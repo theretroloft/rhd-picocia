@@ -3,7 +3,8 @@
 // browser can: no sideways scroll, where the photo sits, that each link lands
 // with its heading in view, the menu by keyboard, the footer's place, and that
 // nothing but the YouTube player is fetched from another site.  Screenshots go
-// to shots/.  Run after `npm run build`.
+// to shots/.  Run after `npm run build`, or with PICOCIA_URL set to check a
+// live site under its own server's headers (`npm run check-live`).
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
@@ -37,8 +38,10 @@ const server = createServer((req, res) => {
     res.end();
   }
 });
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const origin = `http://127.0.0.1:${server.address().port}`;
+// PICOCIA_URL checks a live site instead of dist/, under its own headers.
+const live = process.env.PICOCIA_URL?.replace(/\/$/, '');
+if (!live) await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const origin = live ?? `http://127.0.0.1:${server.address().port}`;
 
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok, detail });
@@ -142,7 +145,7 @@ try {
   check('nothing fetched from another site but the YouTube player', foreign.size === 0, [...foreign].join(' '));
 } finally {
   await browser.close();
-  server.close();
+  if (!live) server.close();
 }
 
 for (const r of results) console.log(`${r.ok ? 'pass' : 'FAIL'}  ${r.name}${r.detail ? `  (${r.detail})` : ''}`);

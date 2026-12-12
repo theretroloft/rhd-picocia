@@ -42,6 +42,7 @@ const APPROVED = {
     ['Downloads', [
       /^The latest PicoCIA firmware: version .+, released .+\.$/,
       'The design files for the PicoCIA v1.1 board: Gerbers, the bill of materials, the placement file, the schematic and the EasyEDA project.',
+      "If you're ordering from PCBWay, select a 4-layer board. We recommend a lead-free HASL finish or better, such as ENIG.",
     ]],
   ],
   downloadsHeadings: ['Firmware', 'Hardware'],

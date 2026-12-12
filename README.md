@@ -12,6 +12,12 @@ PicoCIA is a very new project, and we wanted to get the launch news out first.  
 
 Click **Watch** at the top of this page to hear when they land, or check back here regularly.  In the meantime, the [introduction video from More Fun Retro](https://youtu.be/Vs3sHKurgzg) is the best place to start.  You can also follow progress on the [Retro Hardware Discord](https://discord.gg/tsAbuAfqf9).
 
+## Board files
+
+The design files for the PicoCIA v1.1 board are in [hardware/pcb/rev-1-1](hardware/pcb/rev-1-1): Gerbers, the bill of materials, the placement file, the schematic and the EasyEDA project.
+
+If you're ordering from PCBWay, select a 4-layer board.  We recommend a lead-free HASL finish or better, such as ENIG.
+
 ## Licence
 
 Firmware and hardware: BSD-3-Clause.  Documentation: CC BY 4.0.  The PicoCIA name and logo are not licensed.  The details are in [LICENSE](LICENSE).
