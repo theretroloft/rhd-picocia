@@ -117,7 +117,7 @@ test('every link goes where the brief says', { skip: !ready }, () => {
     About: '#about',
     Downloads: '#downloads',
     'Find out more': '#about',
-    'Order from PCBWay': 'https://www.pcbway.com/project/shareproject/PicoCIA_A_Modern_MOS_6526_CIA_Replacement_f2444a3b.html',
+    'Order from PCBWay': 'https://www.pcbway.com/project/shareproject/PicoCIA_rev1_1_A_Modern_MOS_6526_CIA_Replacement_85de08a7.html',
   };
   const seen = new Set();
   for (const a of doc.querySelectorAll('a')) {
