@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { siDiscord, siGithub, siYoutube } from 'simple-icons';
 
 const require = createRequire(import.meta.url);
-const LUCIDE = ['download', 'info', 'menu'];
+const LUCIDE = ['download', 'info', 'menu', 'shopping-cart'];
 const BRANDS = { github: siGithub, youtube: siYoutube, discord: siDiscord };
 
 /** The SVG body and drawing style of one named icon. */

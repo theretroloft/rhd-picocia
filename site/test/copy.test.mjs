@@ -43,6 +43,7 @@ const APPROVED = {
       /^The latest PicoCIA firmware: version .+, released .+\.$/,
       'The design files for the PicoCIA v1.1 board: Gerbers, the bill of materials, the placement file, the schematic and the EasyEDA project.',
       "If you're ordering from PCBWay, select a 4-layer board. We recommend a lead-free HASL finish or better, such as ENIG.",
+      "We're setting up shared project links with other PCB suppliers too, and we'll add them here as soon as they're confirmed.",
     ]],
   ],
   downloadsHeadings: ['Firmware', 'Hardware'],
@@ -80,10 +81,10 @@ test('sections come in the approved order with the approved words', { skip: !rea
   });
 });
 
-test('downloads carry one Download button and the five design files', { skip: !ready }, () => {
+test('downloads carry the Download and PCBWay buttons and the five design files', { skip: !ready }, () => {
   const dl = doc.querySelector('#downloads');
   assert.deepEqual(dl.querySelectorAll('h3').map(text), APPROVED.downloadsHeadings);
-  assert.deepEqual(dl.querySelectorAll('.button').map(text), ['Download']);
+  assert.deepEqual(dl.querySelectorAll('.button').map(text), ['Download', 'Order from PCBWay']);
   assert.ok(dl.querySelector('.button').classList.contains('primary'));
   assert.deepEqual(dl.querySelectorAll('th').map(text), APPROVED.tableHead);
   assert.deepEqual(dl.querySelectorAll('tbody tr').map((r) => r.querySelectorAll('td').map(text)), APPROVED.tableRows);
@@ -116,6 +117,7 @@ test('every link goes where the brief says', { skip: !ready }, () => {
     About: '#about',
     Downloads: '#downloads',
     'Find out more': '#about',
+    'Order from PCBWay': 'https://www.pcbway.com/project/shareproject/PicoCIA_A_Modern_MOS_6526_CIA_Replacement_f2444a3b.html',
   };
   const seen = new Set();
   for (const a of doc.querySelectorAll('a')) {

@@ -6,6 +6,7 @@ export const links = {
   discord: 'https://discord.gg/tsAbuAfqf9',
   video: 'https://youtu.be/Vs3sHKurgzg',
   videoId: 'Vs3sHKurgzg',
+  pcbway: 'https://www.pcbway.com/project/shareproject/PicoCIA_A_Modern_MOS_6526_CIA_Replacement_f2444a3b.html',
 };
 
 export const hardwareFiles = [
